@@ -1,11 +1,18 @@
 @hostname = localhost
 @port = 3000
+@baseUrl = http://{{hostname}}:{{port}}
 
+########################################
+# USERS - GET ALL
+########################################
 ### Get all users
-GET http://{{hostname}}:{{port}}/api/users
+GET {{baseUrl}}/api/users
 
-### Create a new user
-POST http://{{hostname}}:{{port}}/api/users
+########################################
+# USERS - POST (CREATE) - VALID
+########################################
+### Create a new user - VALID DATA
+POST {{baseUrl}}/api/users
 Content-Type: application/json
 
 {
@@ -18,13 +25,129 @@ Content-Type: application/json
   "isActive": true
 }
 
-### Create a new project
-POST http://{{hostname}}:{{port}}/api/projects
+########################################
+# USERS - POST (CREATE) - INVALID (Missing required field)
+########################################
+### Create user - INVALID (missing email) - Should return 400
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "phone": "(555) 987-6543",
+  "department": "Management",
+  "role": "admin",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+########################################
+# USERS - POST (CREATE) - INVALID (Invalid email)
+########################################
+### Create user - INVALID (invalid email) - Should return 400
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Invalid User",
+  "email": "not-an-email",
+  "phone": "(555) 111-1111",
+  "department": "Testing",
+  "role": "user",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+########################################
+# USERS - POST (CREATE) - INVALID (Invalid role)
+########################################
+### Create user - INVALID (invalid role) - Should return 400
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Invalid Role User",
+  "email": "invalidrole@example.com",
+  "phone": "(555) 222-2222",
+  "department": "Testing",
+  "role": "superadmin",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+########################################
+# USERS - GET BY ID (Valid ID)
+########################################
+### Get user by ID - Replace ID with actual MongoDB ID
+GET {{baseUrl}}/api/users/507f1f77bcf86cd799439011
+
+########################################
+# USERS - GET BY ID (Invalid ID)
+########################################
+### Get user by ID - INVALID ID format - Should return 400
+GET {{baseUrl}}/api/users/invalid-id
+
+########################################
+# USERS - PUT (UPDATE) - VALID
+########################################
+### Update user - VALID - Replace ID with actual MongoDB ID
+PUT {{baseUrl}}/api/users/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "name": "João Silva Updated",
+  "email": "joao.updated@example.com",
+  "phone": "(555) 999-9999",
+  "department": "Senior Engineering",
+  "role": "admin",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+########################################
+# USERS - PUT (UPDATE) - INVALID
+########################################
+### Update user - INVALID (missing name) - Should return 400
+PUT {{baseUrl}}/api/users/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "email": "joao.updated@example.com",
+  "phone": "(555) 999-9999",
+  "department": "Senior Engineering",
+  "role": "admin",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+########################################
+# USERS - DELETE
+########################################
+### Delete user - Replace ID with actual MongoDB ID
+DELETE {{baseUrl}}/api/users/507f1f77bcf86cd799439011
+
+########################################
+# USERS - DELETE (Invalid ID)
+########################################
+### Delete user - INVALID ID format - Should return 400
+DELETE {{baseUrl}}/api/users/not-valid-id
+
+########################################
+# PROJECTS - GET ALL
+########################################
+### Get all projects
+GET {{baseUrl}}/api/projects
+
+########################################
+# PROJECTS - POST (CREATE) - VALID
+########################################
+### Create a new project - VALID DATA
+POST {{baseUrl}}/api/projects
 Content-Type: application/json
 
 {
   "name": "Website Redesign",
-  "description": "Complete redesign of the company website with modern UI/UX",
+  "description": "Complete redesign of the company website with modern UI/UX and responsive design",
   "startDate": "2024-02-01",
   "endDate": "2024-05-31",
   "status": "active",
@@ -33,5 +156,115 @@ Content-Type: application/json
   "team": ["user1", "user2", "user3"]
 }
 
-### Get all projects
-GET http://{{hostname}}:{{port}}/api/projects
+########################################
+# PROJECTS - POST (CREATE) - INVALID (Missing required field)
+########################################
+### Create project - INVALID (missing description) - Should return 400
+POST {{baseUrl}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "Mobile App",
+  "startDate": "2024-03-01",
+  "endDate": "2024-06-30",
+  "status": "planning",
+  "budget": 75000,
+  "manager": "Jane Smith",
+  "team": ["user4", "user5"]
+}
+
+########################################
+# PROJECTS - POST (CREATE) - INVALID (Invalid status)
+########################################
+### Create project - INVALID (invalid status) - Should return 400
+POST {{baseUrl}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "API Development",
+  "description": "Develop new REST API with comprehensive documentation and testing",
+  "startDate": "2024-01-15",
+  "endDate": "2024-04-15",
+  "status": "in-progress",
+  "budget": 100000,
+  "manager": "Bob Johnson",
+  "team": ["user6", "user7", "user8"]
+}
+
+########################################
+# PROJECTS - POST (CREATE) - INVALID (End date before start date)
+########################################
+### Create project - INVALID (endDate before startDate) - Should return 400
+POST {{baseUrl}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "Database Migration",
+  "description": "Migrate existing database to new cloud infrastructure with zero downtime",
+  "startDate": "2024-05-01",
+  "endDate": "2024-01-01",
+  "status": "planning",
+  "budget": 150000,
+  "manager": "Alice Brown",
+  "team": ["user9", "user10"]
+}
+
+########################################
+# PROJECTS - GET BY ID (Valid ID)
+########################################
+### Get project by ID - Replace ID with actual MongoDB ID
+GET {{baseUrl}}/api/projects/507f1f77bcf86cd799439012
+
+########################################
+# PROJECTS - GET BY ID (Invalid ID)
+########################################
+### Get project by ID - INVALID ID format - Should return 400
+GET {{baseUrl}}/api/projects/invalid-project-id
+
+########################################
+# PROJECTS - PUT (UPDATE) - VALID
+########################################
+### Update project - VALID - Replace ID with actual MongoDB ID
+PUT {{baseUrl}}/api/projects/507f1f77bcf86cd799439012
+Content-Type: application/json
+
+{
+  "name": "Website Redesign - Phase 2",
+  "description": "Website redesign phase 2 including analytics integration and SEO optimization",
+  "startDate": "2024-02-01",
+  "endDate": "2024-06-30",
+  "status": "active",
+  "budget": 75000,
+  "manager": "John Doe",
+  "team": ["user1", "user2", "user3", "user11"]
+}
+
+########################################
+# PROJECTS - PUT (UPDATE) - INVALID
+########################################
+### Update project - INVALID (negative budget) - Should return 400
+PUT {{baseUrl}}/api/projects/507f1f77bcf86cd799439012
+Content-Type: application/json
+
+{
+  "name": "Website Redesign",
+  "description": "Complete redesign of the company website with modern UI/UX",
+  "startDate": "2024-02-01",
+  "endDate": "2024-05-31",
+  "status": "active",
+  "budget": -50000,
+  "manager": "John Doe",
+  "team": ["user1", "user2", "user3"]
+}
+
+########################################
+# PROJECTS - DELETE
+########################################
+### Delete project - Replace ID with actual MongoDB ID
+DELETE {{baseUrl}}/api/projects/507f1f77bcf86cd799439012
+
+########################################
+# PROJECTS - DELETE (Invalid ID)
+########################################
+### Delete project - INVALID ID format - Should return 400
+DELETE {{baseUrl}}/api/projects/not-valid-id

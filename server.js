@@ -1,5 +1,7 @@
 const express = require("express");
 const dotenv = require("dotenv");
+const swaggerUi = require("swagger-ui-express");
+const swaggerSpec = require("./config/swagger");
 const { connectDB } = require("./config/database");
 
 // Load environment variables
@@ -10,12 +12,20 @@ const app = express();
 // Middleware
 app.use(express.json());
 
+// Swagger documentation
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.get("/swagger.json", (req, res) => {
+  res.setHeader("Content-Type", "application/json");
+  res.send(swaggerSpec);
+});
+
 console.log("Starting server...");
 
 // Connect to database and start server
 connectDB()
   .then(() => {
     console.log("Database connected, loading routes...");
+    console.log("📚 Swagger documentation available at /api-docs");
 
     // Routes
     app.use("/api/users", require("./routes/users"));
