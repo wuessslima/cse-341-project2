@@ -1,0 +1,37 @@
+@hostname = localhost
+@port = 3000
+
+### Get all users
+GET http://{{hostname}}:{{port}}/api/users
+
+### Create a new user
+POST http://{{hostname}}:{{port}}/api/users
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "email": "joao@example.com",
+  "phone": "(555) 123-4567",
+  "department": "Engenharia",
+  "role": "manager",
+  "joinDate": "2024-01-15",
+  "isActive": true
+}
+
+### Create a new project
+POST http://{{hostname}}:{{port}}/api/projects
+Content-Type: application/json
+
+{
+  "name": "Website Redesign",
+  "description": "Complete redesign of the company website with modern UI/UX",
+  "startDate": "2024-02-01",
+  "endDate": "2024-05-31",
+  "status": "active",
+  "budget": 50000,
+  "manager": "John Doe",
+  "team": ["user1", "user2", "user3"]
+}
+
+### Get all projects
+GET http://{{hostname}}:{{port}}/api/projects
